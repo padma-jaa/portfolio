@@ -108,8 +108,8 @@ nav .wrap{display:flex;align-items:center;gap:28px}
 .card{flex:0 0 clamp(300px,36vw,480px);scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);text-align:left;position:relative;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
 .card:hover,.card:focus-visible{transform:scale(1.07) translateY(-6px);z-index:5;border-color:rgba(0,168,225,.6);box-shadow:0 26px 50px -12px rgba(0,0,0,.8),0 0 0 1px rgba(0,168,225,.25)}
 .card .poster{aspect-ratio:16/9;position:relative;overflow:hidden}
-.card .poster svg{width:100%;height:100%;transition:transform .8s var(--ease)}
-.card:hover .poster svg{transform:scale(1.12)}
+.card .poster img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s var(--ease)}
+.card:hover .poster img{transform:scale(1.06)}
 .card .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2),transparent 55%)}
 .play{position:absolute;right:14px;bottom:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:var(--blue);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:.3s var(--ease)}
 .card:hover .play,.card:focus-visible .play{opacity:1;transform:none}
@@ -124,15 +124,12 @@ nav .wrap{display:flex;align-items:center;gap:28px}
 
 /* ===== Skills ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.skill{padding:20px;transition:transform .35s var(--ease),border-color .3s}
-.skill:hover{transform:translateY(-6px);border-color:rgba(0,168,225,.55)}
-.skill .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.skill{padding:20px;min-height:94px;display:flex;align-items:center;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+.skill:hover{transform:translateY(-6px);border-color:rgba(0,168,225,.75);background:rgba(0,168,225,.12);box-shadow:0 14px 32px rgba(0,168,225,.12)}
+.skill .top{display:flex;align-items:center;gap:12px;margin:0}
 .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.82rem;background:linear-gradient(135deg,rgba(0,168,225,.28),rgba(19,153,255,.06));color:var(--blue)}
 .skill b{font-size:1.1rem}
-.skill small{color:var(--mute);display:block;line-height:1.2;font-size:1.1rem}
-.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),#7fe0ff);transition:width 1.4s var(--ease)}
-.lvl{display:flex;justify-content:space-between;margin-top:8px;font-size:1.12rem;color:var(--mute)}
+.skill small{color:var(--blue);display:block;line-height:1.3;font-size:1rem;margin-top:3px;text-transform:capitalize}
 
 /* ===== Testing showcase ===== */
 #testing{background:linear-gradient(180deg,transparent,rgba(0,168,225,.05),transparent)}
@@ -225,7 +222,7 @@ footer{padding:36px 0;text-align:center;color:var(--mute);border-top:1px solid v
 .sheet{width:min(960px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border-radius:18px;border:1px solid var(--line);animation:pop .5s var(--ease);position:relative}
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
 .sheet .ban{aspect-ratio:21/9;position:relative}
-.sheet .ban svg{width:100%;height:100%}
+.sheet .ban img{width:100%;height:100%;object-fit:cover;object-position:center}
 .sheet .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2),transparent 70%)}
 .sheet .ban h2{position:absolute;z-index:2;left:32px;right:32px;bottom:22px;font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:800;line-height:1.15}
 #mx{position:absolute;right:16px;top:16px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(15,23,30,.8);font-size:1.2rem}
@@ -254,20 +251,176 @@ footer{padding:36px 0;text-align:center;color:var(--mute);border-top:1px solid v
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
+/* ===== Frontend development showcase ===== */
+#frontend{background:linear-gradient(180deg,transparent,rgba(0,168,225,.045),transparent)}
+.eyebrow{display:block;color:var(--blue);font-weight:600;font-size:1.1rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.fe-title{font-size:clamp(2rem,6vw,4.2rem);overflow-wrap:anywhere;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.frontend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,2.6vw,36px);margin-top:clamp(24px,4vw,44px);align-items:stretch}
+.frontend-card{padding:clamp(22px,3.4vw,48px);min-height:clamp(0px,28vw,400px);border-radius:26px;background:var(--bg2);border:1px solid var(--line);transition:transform .35s var(--ease),border-color .3s,box-shadow .3s,background .3s;display:flex;flex-direction:column}
+.frontend-card:hover{transform:translateY(-8px);border-color:rgba(0,168,225,.6);box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.frontend-icon{width:clamp(52px,6vw,72px);height:clamp(52px,6vw,72px);border-radius:18px;display:grid;place-items:center;background:rgba(0,168,225,.14);color:var(--blue);margin-bottom:clamp(20px,4vw,48px);flex:none}
+.frontend-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.frontend-card h3{font-size:clamp(1.35rem,2.2vw,1.9rem);overflow-wrap:anywhere;font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+.frontend-card p{color:var(--mute);font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.7}
+.frontend-card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:26px}
+@media(min-width:620px) and (max-width:1000px){.frontend-card:last-child{grid-column:1/-1}}
+@media(hover:none){.frontend-card:hover{transform:none}}
+/* All three cards share one colour; hover turns the card blue-tinted with a glow */
+.frontend-card:hover{background:linear-gradient(160deg,rgba(0,168,225,.22),var(--bg2) 70%);border-color:var(--blue);box-shadow:0 26px 54px rgba(0,168,225,.22)}
+.frontend-card:hover .frontend-icon{background:var(--blue);color:#04141c;transform:scale(1.08) rotate(-4deg)}
+.frontend-icon{transition:background .3s,color .3s,transform .35s var(--ease)}
+.frontend-card:hover p{color:#cfd9e2}
+.sheet .ban{overflow:hidden}
+
 /* ===== Responsive ===== */
 @media(max-width:960px){
   .seasons{grid-template-columns:1fr 1fr}.qa,#contact .box,.body{grid-template-columns:1fr}
+  .frontend-card{min-height:0}
   #burger{display:block}.nav-btn{display:none}
   .links{position:fixed;inset:var(--nav) 0 auto;flex-direction:column;background:rgba(15,23,30,.96);backdrop-filter:blur(16px);padding:14px 4%;transform:translateY(-130%);transition:transform .4s var(--ease);margin:0}
   .links.open{transform:none}
   .card:hover{transform:translateY(-4px) scale(1.02)}
   .me{width:min(200px,30vw);top:calc(var(--nav) + 16px);transform:none}
+  .copy{width:min(560px,78%)}
+  .copy p{font-size:1.2rem}
 }
 @media(max-width:960px){.xprev{left:-10px}.xnext{right:-10px}}
-@media(max-width:560px){.seasons,.qgrid{grid-template-columns:1fr}section{padding:52px 0}.copy{bottom:22%}.dots{right:auto;left:4%;bottom:10%}
-  .me{width:104px;aspect-ratio:1;top:calc(var(--nav) + 12px)}.me img,.me::before{border-radius:50%}.me::before{inset:-6px}
-  .body{padding:8px 20px 28px}}
+@media(max-width:560px){
+  .seasons,.qgrid{grid-template-columns:1fr}
+  section{padding:48px 0}
+  .wrap{width:min(100% - 32px,1280px)}
+  .head{margin-bottom:20px}
+  .sub{font-size:1rem;line-height:1.5}
+  #home{height:auto;min-height:760px;max-height:900px}
+  .slide::after{background:linear-gradient(180deg,rgba(15,23,30,.12) 0%,rgba(15,23,30,.38) 28%,var(--bg) 64%),linear-gradient(90deg,rgba(15,23,30,.25),transparent)}
+  .me{width:124px;aspect-ratio:1;top:calc(var(--nav) + 22px);right:6%;transform:none}
+  .me img,.me::before{border-radius:50%}.me::before{inset:-6px}
+  .copy{left:6%;right:6%;bottom:17%;width:auto}
+  .copy h1,.copy h2{font-size:clamp(2rem,9vw,3rem)!important}
+  .copy p{font-size:1.05rem;margin:12px 0 18px}
+  .meta{font-size:.9rem;gap:7px;margin-top:14px}
+  .meta span{padding:2px 8px}
+  .dots{right:6%;left:auto;bottom:7%}
+  .cta{gap:9px}.btn{padding:10px 16px;font-size:.92rem}
+  .rail{gap:14px;margin-inline:-8px;padding:20px 8px}
+  .card{flex-basis:min(86vw,380px)}
+  .card:hover,.card:focus-visible{transform:translateY(-3px)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .skill{padding:14px;min-height:82px}
+  .ico{width:36px;height:36px;font-size:.72rem}
+  .skill b{font-size:.98rem}.skill small{font-size:.88rem}
+  .xcard{flex-basis:92%;padding:22px}
+  .xarr{display:none}
+  .cert{flex-basis:100%}
+  .body{padding:8px 18px 24px;gap:18px}
+  .sheet .ban{aspect-ratio:16/9}
+  .sheet .ban h2{left:18px;right:18px;bottom:16px}
+  #modal{padding:8px}.sheet{max-height:96vh}
+  .term pre{font-size:.82rem;min-height:240px;padding:14px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:18px 10px}.stat b{font-size:2rem}.stat span{font-size:1rem}
+  .cl a{font-size:1rem}
+  footer{font-size:.9rem;padding:26px 0}
+  .body p,.body li{font-size:1rem}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* =====================================================================
+   RESPONSIVE OVERHAUL — fluid layout from 320px phones to wide desktops
+   (kept last so it overrides earlier rules)
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+.qa>*,.body>*,.seasons>*,.frontend-grid>*,.grid>*,.stats>*{min-width:0}
+.chips{-webkit-overflow-scrolling:touch}
+.rail,.xrail{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sheet{max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+#lb img{max-height:92vh;max-height:92dvh}
+
+/* --- Navbar: switch to the menu before the links can collide (<=1280px) --- */
+@media(max-width:1400px){.links a{padding:8px 10px}}
+@media(max-width:1280px){
+  #burger{display:block}.nav-btn{display:none}
+  .links{position:fixed;inset:var(--nav) 0 auto;flex-direction:column;gap:2px;background:rgba(15,23,30,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:12px 4% 18px;margin:0;max-height:calc(100vh - var(--nav));max-height:calc(100dvh - var(--nav));overflow-y:auto;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
+  .links.open{transform:none;visibility:visible}
+  .links a{padding:14px 12px;font-size:1.1rem}
+}
+
+/* --- Hero: content-driven height so text can never collide with the portrait (<=960px) --- */
+@media(max-width:960px){
+  #home{height:auto;min-height:0;max-height:none}
+  #slides{display:grid}
+  .slide{position:relative;inset:auto;grid-area:1/1;display:flex;align-items:flex-end;padding:calc(var(--nav) + 56px) 4% 84px;min-height:min(100vh,720px);min-height:min(100svh,720px)}
+  .copy{position:relative;left:auto;right:auto;bottom:auto;width:min(560px,64%)}
+  .dots{right:4%;bottom:34px}
+}
+@media(max-width:700px){
+  .slide{padding:calc(var(--nav) + 150px) 6% 84px;min-height:min(100vh,860px);min-height:min(100svh,860px)}
+  .copy{width:100%}
+  .me{width:124px;top:calc(var(--nav) + 18px);right:6%}
+  .dots{right:6%;left:auto;bottom:30px}
+}
+@media(max-width:380px){
+  .slide{padding-top:calc(var(--nav) + 124px)}
+  .me{width:96px}
+  .copy h1,.copy h2{font-size:clamp(1.8rem,9.5vw,2.4rem)!important}
+  .copy p{font-size:.98rem}
+  .btn{padding:10px 14px;font-size:.88rem}
+  .logo{letter-spacing:.14em;font-size:1.05rem}
+}
+/* phones held sideways: little vertical room, so drop the portrait */
+@media(max-height:480px) and (orientation:landscape){
+  .me{display:none}
+  .slide{padding:calc(var(--nav) + 20px) 5% 60px;min-height:0}
+  .copy{width:min(640px,80%)}
+  .copy h1,.copy h2{font-size:clamp(1.8rem,5.5vw,2.6rem)!important}
+  .copy p{font-size:1rem;margin:10px 0 14px}
+  .dots{bottom:20px}
+}
+
+/* --- Tablets (561-960px) --- */
+@media(max-width:960px){
+  section{padding:56px 0}
+  .xcard{flex-basis:min(560px,92%)}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+
+/* --- Phones (<=560px) --- */
+@media(max-width:560px){
+  .xtop{flex-wrap:wrap;gap:6px}
+  .xtop h3{font-size:1.25rem}
+  .xrole{font-size:1.15rem}
+  .xmeta{font-size:1rem}
+  .xcard li{font-size:1.02rem}
+  .xlabel{font-size:1rem}
+  .q{font-size:1.02rem;padding:14px}
+  .ep{padding:20px}.ep p{font-size:1.02rem}
+  .cap h3{font-size:1.05rem}
+  .frontend-card{border-radius:20px}
+  .frontend-card p{font-size:1.02rem}
+  #contact .box{padding:26px 18px}
+  .cl a{padding:12px 10px}
+  .chip{padding:9px 16px}
+  .galwrap .gal{columns:2 130px}
+  .gal.one{max-width:none}
+  .sheet .ban h2{font-size:1.35rem}
+  #mx{width:44px;height:44px;right:10px;top:10px}
+}
+
+/* --- Touch devices: no sticky hover jumps, bigger tap targets --- */
+@media(hover:none){
+  #glow{display:none}
+  .card:hover,.card:focus-visible,.skill:hover,.ep:hover,.cert:hover,.xcard:hover,.q:hover,.cl a:hover,.btn:hover,.gbtn:hover{transform:none}
+  .card:hover .poster img,.cert:hover .cbtn img{transform:none}
+  .card .play{opacity:1;transform:none}
+}
+@media(pointer:coarse){
+  .dots button{height:8px;width:40px}
+  .dots{gap:12px}
+  #burger{width:46px;height:46px}
+}
+/* big screens: keep the content block from stretching too thin */
+@media(min-width:1700px){.wrap{width:min(1440px,86%)}.copy,.me{left:auto}.copy{left:max(7%,calc((100% - 1440px)/2))}.me{right:max(7%,calc((100% - 1440px)/2))}}
 </style>
 </head>
 <body>
@@ -283,7 +436,7 @@ footer{padding:36px 0;text-align:center;color:var(--mute);border-top:1px solid v
     <a href="#home" class="logo">PADMAJAA<span>.</span></a>
     <div class="links" id="links">
       <a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-      <a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#testing">Testing</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      <a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#frontend">Frontend</a><a href="#testing">Testing</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="btn p nav-btn">Hire Me</a>
     <button id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="links">☰</button>
@@ -310,7 +463,7 @@ footer{padding:36px 0;text-align:center;color:var(--mute);border-top:1px solid v
 <!-- ===== SKILLS ===== -->
 <section id="skills">
   <div class="wrap">
-    <div class="head rv"><div><h2>Skills library</h2><p class="sub">Frontend leads, testing and automation close behind. Levels are self-assessed, so edit them to match your own view.</p></div></div>
+    <div class="head rv"><div><h2>Skills library</h2><p class="sub">A snapshot of the tools and technologies I use across frontend development, databases and QA automation.</p></div></div>
     <div class="grid" id="skillgrid"></div>
   </div>
 </section>
@@ -332,6 +485,33 @@ footer{padding:36px 0;text-align:center;color:var(--mute);border-top:1px solid v
   <div class="wrap">
     <div class="head rv"><div><h2>Certifications</h2><p class="sub">Microsoft credentials earned in September 2025. Click a certificate to enlarge it.</p></div></div>
     <div class="certs rv" id="certs"></div>
+  </div>
+</section>
+
+<!-- ===== FRONTEND DEVELOPMENT SHOWCASE ===== -->
+<section id="frontend">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">What I do</span><h2 class="fe-title">Frontend development</h2><p class="sub">I turn ideas and requirements into responsive, accessible interfaces with thoughtful layouts, reusable components and polished interactions.</p></div>
+    <div class="frontend-grid">
+      <article class="frontend-card rv">
+        <div class="frontend-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></svg></div>
+        <h3>Responsive interfaces</h3>
+        <p>Clean, mobile-friendly pages that adapt smoothly across phones, tablets and desktop screens.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </article>
+      <article class="frontend-card rv">
+        <div class="frontend-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Modern frontend development</h3>
+        <p>Interactive user experiences built with component-based React and maintainable, reusable UI code.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">UI Components</span></div>
+      </article>
+      <article class="frontend-card rv">
+        <div class="frontend-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3>UI polish and usability</h3>
+        <p>Clear visual hierarchy, intuitive navigation, consistent styling and smooth interactions that feel finished.</p>
+        <div class="tags"><span class="tag">CSS</span><span class="tag">Responsive Design</span><span class="tag">UX</span></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -480,11 +660,15 @@ const PROJECTS = [
 ];
 const CATS = ["AI & NLP", "Web Development", "HealthTech", "Blockchain & Security", "IoT & Supply Chain"];
 
-const SKILLS = [ // [name, short, level 0-100, label, group]
-  ["HTML", "H5", 92, "Advanced"], ["CSS", "C3", 90, "Advanced"], ["JavaScript", "JS", 85, "Proficient"], ["React", "Re", 72, "Proficient"],
-  ["Java", "Ja", 75, "Proficient"], ["Python", "Py", 82, "Proficient"],
-  ["MySQL", "My", 72, "Intermediate"], ["MongoDB", "Mo", 65, "Intermediate"], ["Playwright", "Pw", 80, "Proficient"], ["PyTest", "Pt", 78, "Proficient"],
-  ["Postman", "Pm", 85, "Proficient"], ["Git", "Gi", 82, "Proficient"], ["GitHub", "GH", 85, "Proficient"]
+const SKILLS = [ // [name, short, proficiency label]
+  ["HTML", "H5", "Advanced"], ["CSS", "C3", "Advanced"],
+  ["JavaScript", "JS", "Intermediate"], ["React", "Re", "Intermediate"],
+  ["Java", "Ja", "Intermediate"], ["Python", "Py", "Intermediate"],
+  ["MySQL", "My", "Intermediate"], ["MongoDB", "Mo", "Intermediate"],
+  ["Playwright", "Pw", "Beginner"], ["PyTest", "Pt", "Intermediate"],
+  ["Postman", "Pm", "Intermediate"], ["Git", "Gi", "Intermediate"],
+  ["GitHub", "GH", "Intermediate"], ["SQL", "SQL", "Intermediate"],
+  ["Bitbucket", "BB", "Beginner"]
 ];
 const QA = ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "Functional Testing", "Test Case Writing", "Bug Reporting", "Playwright Automation", "PyTest", "Postman Collections"];
 const SEASONS = [
@@ -544,7 +728,7 @@ $("#slides").innerHTML = HERO.map((h, i) => `
       ${i ? `<h2 style="font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1.04;font-weight:800;letter-spacing:-.025em">${h.t}</h2>` : `<h1>${h.t}</h1>`}
       <p>${h.p}</p>
       <div class="cta"><a class="btn p" href="#projects">Watch portfolio</a><a class="btn g" href="resume.pdf" target="_blank" rel="noopener" data-resume>Download resume</a></div>
-      <div class="meta"><span>Padmajaa P</span><span>Chennai</span>${h.m.map(x => `<span>${x}</span>`).join("")}</div>
+      <div class="meta">${h.m.map(x => `<span>${x}</span>`).join("")}</div>
     </div>
   </article>`).join("");
 $("#dots").innerHTML = HERO.map((_, i) => `<button role="tab" aria-label="Show slide ${i + 1}" data-i="${i}"></button>`).join("");
@@ -552,7 +736,7 @@ $("#dots").innerHTML = HERO.map((_, i) => `<button role="tab" aria-label="Show s
 // Cards
 const card = (p, n) => `<button class="card" data-id="${p.id}" aria-label="Open ${p.name}">
   ${n !== undefined ? `<span class="n" aria-hidden="true">${n}</span>` : ""}
-  <div class="poster">${art(p.id + 1, p.g)}<span class="play" aria-hidden="true">▶</span></div>
+  <div class="poster"><img src="${IMG["s" + p.shots[0]]}" alt="${p.name} project screenshot" loading="lazy" decoding="async"><span class="play" aria-hidden="true">↗</span></div>
   <div class="info"><h3>${p.name}</h3><div class="tags">${p.tech.slice(0, 4).map(t => `<span class="tag">${t}</span>`).join("")}</div></div></button>`;
 $("#rail").innerHTML = PROJECTS.map(p => card(p)).join("");
 $("#chips").innerHTML = CATS.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-c="${c}">${c}</button>`).join("");
@@ -565,8 +749,7 @@ $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip")
 filter(CATS[0]);
 
 // Skills, QA, seasons, stats
-$("#skillgrid").innerHTML = SKILLS.map(s => `<div class="glass skill rv"><div class="top"><div class="ico" aria-hidden="true">${s[1]}</div><div><b>${s[0]}</b><small>${s[3]}</small></div></div>
-  <div class="bar" role="progressbar" aria-valuenow="${s[2]}" aria-valuemin="0" aria-valuemax="100" aria-label="${s[0]} proficiency"><i data-w="${s[2]}"></i></div><div class="lvl"><span>Proficiency</span><span>${s[2]}%</span></div></div>`).join("");
+$("#skillgrid").innerHTML = SKILLS.map(s => `<div class="glass skill rv"><div class="top"><div class="ico" aria-hidden="true">${s[1]}</div><div><b>${s[0]}</b><small>${s[2]}</small></div></div></div>`).join("");
 $("#qgrid").innerHTML = QA.map(q => `<div class="glass q">${q}</div>`).join("");
 $("#seasons").innerHTML = SEASONS.map(s => `<article class="glass ep rv ${s[3] ? "now" : ""}"><div class="s">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><div class="prog"><i></i></div></article>`).join("");
 $("#stats").innerHTML = STATS.map(s => s[0]
@@ -697,7 +880,7 @@ let lastFocus;
 function openProject(id) {
   const p = PROJECTS[id]; lastFocus = document.activeElement;
   $("#sheet").innerHTML = `<button id="mx" aria-label="Close project">✕</button>
-  <div class="ban">${art(id + 1, p.g)}<h2 id="mt">${p.name}</h2></div>
+  <div class="ban"><img src="${IMG["s" + p.shots[0]]}" alt="${p.name} project screenshot"><h2 id="mt">${p.name}</h2></div>
   <div class="body"><div>
     <div class="pst"><span class="tag">${p.status}</span><span>${p.pct}% complete</span>
       <div class="pbar" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Project progress"><i style="width:${p.pct}%"></i></div></div>
