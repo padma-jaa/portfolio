@@ -724,7 +724,7 @@ document.addEventListener("click", e => {
   const g = e.target.closest(".gbtn,.cbtn"); if (g) { const im = $("img", g); openLb(im.src, im.alt); return; }
   const c = e.target.closest(".card"); if (c) openProject(+c.dataset.id);
   if (e.target === $("#modal")) closeProject();
-});
+}); 
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if ($("#lb").classList.contains("open")) closeLb();
